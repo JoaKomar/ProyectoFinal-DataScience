@@ -1,66 +1,77 @@
-# Predicción de Abandono de Clientes (Customer Churn)
+# Customer Churn Prediction
 
-Proyecto de Machine Learning desarrollado en Python para analizar y predecir el abandono de clientes de una empresa de telecomunicaciones mediante un modelo de clasificación.
+A Machine Learning project developed with Python to analyze and predict customer churn in a telecommunications company.
 
-## Objetivo
+This project was developed as a **final course project for Coderhouse**. The original notebook, explanations, and analysis are written in Spanish, as they were part of the course requirements.
 
-Identificar patrones en los datos de los clientes que permitan estimar si un cliente abandonará la compañía, utilizando diferentes características relacionadas con su antigüedad, facturación y uso del servicio.
+## Project Overview
 
-## Tecnologías utilizadas
+The goal of this project is to identify patterns in customer data and predict whether a customer is likely to leave the company.
+
+The dataset contains 1,000 customer records with information about service usage, monthly billing, customer support interactions, and contract status.
+
+## Technologies Used
 
 - **Python**
-- **Pandas:** manipulación y análisis de datos.
-- **Matplotlib y Seaborn:** visualización de datos.
-- **Scikit-learn:** selección de características, entrenamiento y evaluación del modelo.
-- **Random Forest:** algoritmo de clasificación.
+- **Pandas:** Data manipulation and analysis.
+- **Matplotlib & Seaborn:** Data visualization.
+- **Scikit-learn:** Feature selection, model training, and evaluation.
+- **Random Forest:** Classification algorithm.
 
-## Variables del dataset
+## Dataset Features
 
-El conjunto de datos contiene 1.000 registros y las siguientes variables:
-
-| Variable | Descripción |
+| Feature | Description |
 |---|---|
-| `antiguedad_meses` | Antigüedad del cliente en meses. |
-| `factura_mensual` | Importe de la factura mensual. |
-| `uso_datos_gb` | Consumo de datos en GB. |
-| `llamadas_soporte` | Cantidad de llamadas al soporte técnico. |
-| `tiene_contrato` | Indica si el cliente tiene contrato. |
-| `abandono` | Variable objetivo: indica si el cliente abandonó la compañía. |
+| `antiguedad_meses` | Customer tenure in months. |
+| `factura_mensual` | Monthly bill amount. |
+| `uso_datos_gb` | Data usage in GB. |
+| `llamadas_soporte` | Number of customer support calls. |
+| `tiene_contrato` | Indicates whether the customer has a contract. |
+| `abandono` | Target variable indicating customer churn. |
 
-## Proceso de trabajo
+## Workflow
 
-1. **Carga y exploración de datos:** lectura del dataset y análisis inicial de sus características.
-2. **Preparación de datos:** separación de las variables predictoras y la variable objetivo.
-3. **División del dataset:** separación en conjuntos de entrenamiento (70%) y prueba (30%).
-4. **Selección de características:** utilización de `SelectKBest` con `f_classif` para seleccionar las tres variables más relevantes.
-5. **Entrenamiento:** implementación de un modelo `RandomForestClassifier` con 100 estimadores.
-6. **Evaluación:** análisis del rendimiento mediante accuracy, matriz de confusión y reporte de clasificación.
+1. **Data Exploration:** Loaded and explored the dataset.
+2. **Data Preparation:** Separated input features from the target variable.
+3. **Train-Test Split:** Divided the dataset into 70% training data and 30% testing data.
+4. **Feature Selection:** Used `SelectKBest` with `f_classif` to select the three most relevant features.
+5. **Model Training:** Trained a `RandomForestClassifier` with 100 estimators.
+6. **Model Evaluation:** Evaluated performance using accuracy, confusion matrix, and classification report.
 
-## Resultados
+## Results
 
-El modelo obtuvo los siguientes resultados sobre el conjunto de prueba:
+The model achieved the following results on the test dataset:
 
-- **Accuracy:** 77,33%.
-- **Precisión para detectar abandonos:** 0,32.
-- **Recall para detectar abandonos:** 0,35.
-- **F1-score para abandonos:** 0,33.
+| Metric | Result |
+|---|---:|
+| Accuracy | 77.33% |
+| Precision (Churn) | 0.32 |
+| Recall (Churn) | 0.35 |
+| F1-score (Churn) | 0.33 |
 
-Las tres características seleccionadas fueron:
+The three selected features were:
 
 - `factura_mensual`
 - `llamadas_soporte`
 - `tiene_contrato`
 
-## Conclusiones
+## Conclusions
 
-Aunque el modelo alcanzó un accuracy del 77,33%, este resultado debe interpretarse considerando el desbalance de clases: solamente 49 de los 300 registros del conjunto de prueba corresponden a clientes que abandonaron la compañía.
+Although the model achieved 77.33% accuracy, this result needs to be interpreted carefully due to class imbalance.
 
-El modelo identifica correctamente a una gran parte de los clientes que permanecen, pero todavía tiene dificultades para detectar a quienes abandonan.
+Only 49 out of 300 records in the test set correspond to customers who left the company.
 
-Como posibles mejoras se plantea utilizar técnicas de balanceo de clases, probar otros algoritmos de clasificación y revisar valores atípicos del dataset.
+The model performs better at identifying customers who stay than customers who actually leave. This highlights an important limitation of the current model.
 
-## Autor
+## Possible Improvements
 
-**Joaquín Márquez**
+- Apply class balancing techniques, such as `class_weight='balanced'`.
+- Compare Random Forest with other classification algorithms, such as Logistic Regression.
+- Investigate outliers and unusual values in the dataset.
+- Improve the model's ability to detect customers who are likely to leave.
 
-[GitHub](https://github.com/JoaKomar)
+## About the Project
+
+This project was completed as the final assignment for a Coderhouse course.
+
+**Note:** The original notebook, comments, and analysis are in Spanish.
